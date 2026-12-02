@@ -54,7 +54,7 @@ LDataPtr CM_TP1_to_L_Data (const CArray & c, TracePtr)
       l->ext_frame_format = c[1] & 0x0f;
       l->source_address = (c[2] << 8) | (c[3]);
       l->destination_address = (c[4] << 8) | (c[5]);
-      uint8_t len = c[6] + 1;
+      unsigned len = c[6] + 1; // not uint8_t: 0xFF + 1 would wrap to 0
       if (len + 8 != c.size())
         {
           if (c.size() == 23)
